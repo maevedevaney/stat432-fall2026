@@ -1,0 +1,16 @@
+---
+name: clustering-analysis
+description: Use only when explicitly asked to perform, compare, tune, evaluate, or report a clustering analysis.
+metadata:
+  version: "1.0.0"
+---
+
+# Clustering Analysis
+
+1. **Define the analysis.** Identify observations, candidate numeric features, identifiers, and any known labels. Exclude identifiers and labels from preprocessing, fitting, tuning, and all selection decisions. Check dimensions, missingness, nonnumeric values, constant features, duplicates, and sample size; document any handling.
+2. **Prepare a shared representation.** Choose transformations and scaling appropriate to the measurements, fit learned transformations without using labels, and use the same representation for all candidates. For high-dimensional, small-sample data, consider PCA fitted on the feature matrix and state the retained components/variance. Do not treat an embedding alone as a clustering method. Record preprocessing and random seeds.
+3. **Compare at least three algorithms.** Include K-means, hierarchical clustering (specify linkage and distance), and spectral clustering unless a method is unsuitable, in which case explain and substitute a distinct algorithm. Search a bounded, sample-appropriate range of cluster counts (normally 2 through at most 8) and a small justified range of algorithm-specific settings. Use common input data and reproducible settings.
+4. **Select without labels.** For every viable candidate, report internal validation such as silhouette (higher is better), Calinski-Harabasz (higher), and Davies-Bouldin (lower), where defined. Check cluster sizes and degenerate solutions. Assess stability by repeatedly refitting on reproducible subsamples, comparing assignments on shared observations (for example, adjusted Rand index), and summarize its distribution. Compare evidence across metrics; favor solutions with coherent separation, good stability, nontrivial cluster sizes, and a defensible interpretation. Do not choose by a single score or use known labels to break ties.
+5. **Interpret after selection.** Freeze the selected algorithm and cluster count before inspecting known labels. Labels may then be used only to describe agreement or disagreement with the final groups, never to change preprocessing, tuning, or selection. Distinguish exploratory structure from validated biological or causal claims.
+6. **Report one selected result.** Briefly name the algorithms considered and justify the selected method using label-free internal metrics, stability, and interpretability. Present numerical clustering results, tables, and cluster visualizations for only the selected algorithm; do not show candidate cluster assignments or results for alternatives. A PCA scatterplot is suitable, with cluster colors and optional marker shapes for labels used only in post-selection interpretation. State cluster sizes and relevant limitations.
+7. **Make the report reproducible and concise.** Provide enough preprocessing, settings, seeds, and selection evidence to reproduce the result; verify all reported values and figures against executable output. Limit the analysis report to at most one printed page including all text, figures, and tables. If the full skill is required as an appendix, start it on a separate page after that report page.
